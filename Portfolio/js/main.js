@@ -6,16 +6,25 @@ const navLinks = [...document.querySelectorAll(".main-nav a")];
 function closeMenu() {
   mainNav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Abrir menú");
   document.body.classList.remove("menu-open");
 }
 
 menuToggle.addEventListener("click", () => {
   const isOpen = mainNav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
   document.body.classList.toggle("menu-open", isOpen);
 });
 
 navLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mainNav.classList.contains("open")) {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
 
 // Muestra cada bloque cuando entra en la pantalla.
 const revealObserver = new IntersectionObserver(
@@ -64,10 +73,58 @@ filterButtons.forEach((button) => {
   });
 });
 
+const demoItems = [
+  { name: "Ana Martín", department: "Desarrollo", priority: "Alta", date: "2025-06-12" },
+  { name: "Carlos Ruiz", department: "Soporte", priority: "Media", date: "2025-06-10" },
+  { name: "Lucía Gómez", department: "Administración", priority: "Baja", date: "2025-06-08" },
+  { name: "David López", department: "Desarrollo", priority: "Media", date: "2025-06-07" },
+];
+
+const demoSearch = document.getElementById("demo-search");
+const demoDepartment = document.getElementById("demo-department");
+const priorityButtons = [...document.querySelectorAll(".priority-button")];
+const demoList = document.getElementById("demo-list");
+const demoResults = document.getElementById("demo-results");
+let activePriority = "all";
+
+function renderDemo() {
+  const searchTerm = demoSearch.value.trim().toLowerCase();
+  const selectedDepartment = demoDepartment.value;
+  const filteredItems = demoItems.filter((item) => {
+    const matchesName = item.name.toLowerCase().includes(searchTerm);
+    const matchesDepartment = selectedDepartment === "all" || item.department === selectedDepartment;
+    const matchesPriority = activePriority === "all" || item.priority === activePriority;
+    return matchesName && matchesDepartment && matchesPriority;
+  });
+
+  demoList.innerHTML = filteredItems
+    .map(
+      (item) =>
+        `<li><span>${item.name} · ${item.department}</span><span>${item.priority} · ${item.date}</span></li>`
+    )
+    .join("");
+
+  demoResults.textContent = `${filteredItems.length} resultado${filteredItems.length === 1 ? "" : "s"} encontrado${filteredItems.length === 1 ? "" : "s"}.`;
+}
+
+demoSearch.addEventListener("input", renderDemo);
+demoDepartment.addEventListener("change", renderDemo);
+
+priorityButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    priorityButtons.forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+    activePriority = button.dataset.priority;
+    renderDemo();
+  });
+});
+
+renderDemo();
+
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
-// Convierte los datos del formulario en un correo preparado para enviar.
+// Prepara el contenido del correo porque GitHub Pages no puede procesar formularios.
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const formData = new FormData(contactForm);

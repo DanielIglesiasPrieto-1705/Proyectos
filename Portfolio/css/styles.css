@@ -43,6 +43,11 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
 img {
   max-width: 100%;
 }
@@ -279,6 +284,17 @@ img {
   background: var(--accent-dark);
 }
 
+.button-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: transparent;
+  color: var(--white);
+}
+
+.button-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .text-link {
   padding-bottom: 5px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.4);
@@ -448,7 +464,7 @@ img {
 }
 
 .section-heading h2 span {
-  color: #92968e;
+  color: #747970;
 }
 
 .about-grid {
@@ -510,7 +526,7 @@ img {
 
 .experience-section .section-kicker,
 .skills-section .section-kicker {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .experience-section .section-heading h2 span,
@@ -533,7 +549,7 @@ img {
 .timeline-meta {
   display: flex;
   flex-direction: column;
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 12px;
 }
 
@@ -553,7 +569,7 @@ img {
 .timeline-content p {
   max-width: 690px;
   margin: 0 0 22px;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .tag-list {
@@ -597,69 +613,54 @@ img {
   position: relative;
   min-height: 330px;
   overflow: hidden;
+  background: var(--surface);
 }
 
-.project-art-web {
-  padding: 42px;
+.project-image {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+}
+
+.project-art-wordpress {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 34px;
   background: #d8d5cb;
 }
 
-.browser-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 4px;
-  border-radius: 50%;
-  background: rgba(21, 23, 26, 0.28);
+.project-art-wordpress > span {
+  color: #62676d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
 }
 
-.mock-layout {
+.project-art-wordpress > strong {
+  margin-top: 8px;
+  font-family: "Manrope", sans-serif;
+  font-size: 38px;
+  letter-spacing: -0.04em;
+}
+
+.wordpress-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  width: 86%;
-  height: 80%;
-  margin: 28px auto 0;
-  padding: 18px;
-  border-radius: 8px;
-  background: var(--white);
-  box-shadow: 0 24px 50px rgba(21, 23, 26, 0.18);
-  transform: perspective(900px) rotateX(5deg) rotateY(-7deg);
+  gap: 10px;
+  margin-top: 26px;
 }
 
-.mock-layout i {
-  border-radius: 5px;
-  background: #e5e2d7;
+.wordpress-grid i {
+  height: 48px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.72);
 }
 
-.mock-layout i:first-child {
+.wordpress-grid i:first-child {
   grid-column: 1 / -1;
-  background: #25292d;
-}
-
-.project-art-game {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #22272d, #0d0f11);
-}
-
-.project-art-game span {
-  position: absolute;
-  bottom: 25px;
-  left: 28px;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-.game-shape {
-  width: 110px;
-  height: 110px;
-  border: 18px solid var(--accent);
-  border-radius: 24px;
-  box-shadow: 0 0 70px rgba(217, 255, 67, 0.24);
-  transform: rotate(45deg);
+  background: var(--ink);
 }
 
 .project-info {
@@ -670,7 +671,7 @@ img {
 
 .project-type {
   margin: 0 0 12px;
-  color: #777c83;
+  color: #62676d;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -698,7 +699,7 @@ img {
   margin-top: 28px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
-  color: #777c83;
+  color: #62676d;
   font-size: 11px;
   text-transform: uppercase;
 }
@@ -708,6 +709,132 @@ img {
   font-family: "Manrope", sans-serif;
   font-size: 24px;
   font-weight: 700;
+}
+
+.project-link {
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.project-link:hover {
+  color: #4e5700;
+}
+
+.project-demo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+}
+
+.demo-preview {
+  padding: 30px;
+  background: var(--surface);
+}
+
+.demo-preview h3 {
+  margin: 0 0 12px;
+  font-family: "Manrope", sans-serif;
+  font-size: 27px;
+  letter-spacing: -0.035em;
+}
+
+.demo-description {
+  max-width: 700px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  align-items: end;
+}
+
+.demo-controls label,
+.priority-filter legend {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.demo-controls input,
+.demo-controls select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.priority-filter {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 10px 0 0;
+  border: 0;
+}
+
+.priority-filter legend {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.priority-button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.priority-button.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.demo-results {
+  margin: 18px 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.demo-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.demo-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 13px;
+}
+
+.demo-list li span:last-child {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.demo-list li.hidden {
+  display: none;
 }
 
 /* Filtro de habilidades */
@@ -771,7 +898,7 @@ img {
 
 .skill-card p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 12px;
 }
 
@@ -835,7 +962,6 @@ img {
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
-  outline: none;
   background: transparent;
   resize: vertical;
 }
@@ -860,6 +986,13 @@ img {
   text-align: center;
 }
 
+.form-help {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 /* Pie de página */
 footer {
   background: #141619;
@@ -874,7 +1007,7 @@ footer {
 }
 
 .footer-content p {
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 11px;
 }
 
@@ -999,6 +1132,15 @@ footer {
     font-size: 15px;
   }
 
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .hero-actions .button {
+    min-width: 170px;
+  }
+
   .hero-visual {
     min-height: 340px;
   }
@@ -1038,8 +1180,25 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .project-demo {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .demo-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .priority-filter {
+    grid-column: auto;
+  }
+
   .project-art {
     min-height: 280px;
+  }
+
+  .project-image {
+    height: 280px;
   }
 
   .skill-filter {
